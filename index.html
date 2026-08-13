@@ -1,0 +1,352 @@
+<html style="margin:0;padding:0;">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@300;400;500;600;700&family=Lateef:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+(function(){
+  var s = document.createElement('style');
+  s.textContent = `
+    :root{
+      --bg:#fef7ee;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#c2410c;
+      --accent-soft:#fff3e6;
+      --accent2:#166534;
+      --accent2-soft:#dcfce7;
+      --border:#fde68a;
+    }
+    .arabic{font-family:'Amiri','Lateef',serif;font-size:28px;line-height:2;direction:rtl;text-align:right}
+    .arabic-lg{font-family:'Amiri','Lateef',serif;font-size:36px;line-height:2.2;direction:rtl;text-align:right}
+    .reveal{opacity:0;transform:translateY(20px);animation:fadeUp .6s ease forwards}
+    .reveal:nth-child(2){animation-delay:.1s}.reveal:nth-child(3){animation-delay:.2s}
+    .reveal:nth-child(4){animation-delay:.3s}.reveal:nth-child(5){animation-delay:.4s}
+    .reveal:nth-child(6){animation-delay:.5s}.reveal:nth-child(7){animation-delay:.6s}
+    @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+    .speak-btn{transition:all .2s ease}
+    .speak-btn:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(194,65,12,.25)}
+    .speak-btn:active{transform:scale(.95)}
+    .speak-btn.playing{background:#166534!important;color:#fff!important;animation:pulse 1s infinite}
+    @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(22,101,52,.4)}50%{box-shadow:0 0 0 10px rgba(22,101,52,0)}}
+    .dialog-row{transition:all .25s ease}
+    .dialog-row:hover{background:linear-gradient(90deg,#fff7ed,transparent);transform:translateX(4px)}
+    .opt-btn{transition:all .2s ease;border:2px solid #fed7aa}
+    .opt-btn:hover{border-color:#c2410c;background:#fff7ed;transform:translateX(4px)}
+    .opt-btn.correct{background:#dcfce7;border-color:#166534;color:#14532d}
+    .opt-btn.wrong{background:#fee2e2;border-color:#dc2626;color:#991b1b;animation:shake .4s}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+    .opt-btn:disabled{cursor:not-allowed}
+    .progress-bar{transition:width .4s ease}
+  `;
+  document.head.appendChild(s);
+})();
+</script>
+<div style="background-color:transparent;box-sizing:border-box;">
+<div style="font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);min-height:100vh">
+<div class="max-w-6xl mx-auto px-4 py-10">
+
+  <!-- HERO -->
+  <div class="reveal mb-12 text-center">
+    <div class="inline-block px-5 py-1 rounded-full bg-orange-100 text-orange-700 text-xs tracking-widest uppercase font-semibold mb-4">Bahasa Arab MI / SD</div>
+    <h1 class="text-4xl md:text-5xl font-bold mb-3" style="color:var(--accent)">أَلسَّلَامُ • Percakapan Sehari-hari</h1>
+    <p class="text-lg" style="color:var(--muted)">Klik 🔊 untuk mendengarkan pelafalan Arab yang benar</p>
+  </div>
+
+  <!-- HIWAR 1 -->
+  <div class="reveal rounded-3xl p-8 mb-10 shadow-lg" style="background:var(--card);border:3px solid var(--border)">
+    <div class="flex items-center gap-3 mb-6 pb-4" style="border-bottom:2px dashed #fed7aa">
+      <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-xl" style="background:var(--accent)">١</div>
+      <div>
+        <h2 class="text-2xl font-bold" style="color:var(--accent)">اَلْحِوَارُ ١</h2>
+        <p class="text-sm" style="color:var(--muted)">Khalid bertemu Mahmud di jalan</p>
+      </div>
+    </div>
+    <div class="space-y-4" id="dialog1"></div>
+  </div>
+
+  <!-- HIWAR 2 -->
+  <div class="reveal rounded-3xl p-8 mb-10 shadow-lg" style="background:var(--card);border:3px solid #bbf7d0">
+    <div class="flex items-center gap-3 mb-6 pb-4" style="border-bottom:2px dashed #bbf7d0">
+      <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-xl" style="background:var(--accent2)">٢</div>
+      <div>
+        <h2 class="text-2xl font-bold" style="color:var(--accent2)">اَلْحِوَارُ ٢</h2>
+        <p class="text-sm" style="color:var(--muted)">Khoiriyah bertemu Khadijah berangkat sekolah</p>
+      </div>
+    </div>
+    <div class="space-y-4" id="dialog2"></div>
+  </div>
+
+  <!-- RINGKASAN SALAM PERPISAHAN -->
+  <div class="reveal rounded-3xl p-8 mb-10 shadow-lg" style="background:linear-gradient(135deg,#fff7ed,#fef3c7);border:3px solid #fdba74">
+    <h2 class="text-2xl font-bold mb-6 text-center" style="color:var(--accent)">📚 Ringkasan Salam Perpisahan</h2>
+    <div class="grid md:grid-cols-2 gap-4" id="summary"></div>
+  </div>
+
+  <!-- KUIS -->
+  <div class="reveal rounded-3xl p-8 shadow-xl" style="background:var(--card);border:3px solid #c7d2fe">
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4" style="border-bottom:2px dashed #c7d2fe">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-xl bg-indigo-600">?</div>
+        <div>
+          <h2 class="text-2xl font-bold text-indigo-700">🎯 Latihan Soal</h2>
+          <p class="text-sm" style="color:var(--muted)">10 soal acak dari 50 bank soal • Berbeda tiap sesi</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="scoreBox" class="hidden px-4 py-2 rounded-xl bg-green-100 text-green-800 font-bold"></div>
+        <button id="newQuiz" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition">🔄 Soal Baru</button>
+      </div>
+    </div>
+
+    <!-- Progress -->
+    <div class="mb-6">
+      <div class="flex justify-between text-xs font-semibold mb-1.5" style="color:var(--muted)">
+        <span id="progressText">Soal 1 / 10</span>
+        <span id="correctText">Benar: 0</span>
+      </div>
+      <div class="w-full h-3 rounded-full bg-indigo-100 overflow-hidden">
+        <div id="progressBar" class="progress-bar h-full bg-indigo-600" style="width:10%"></div>
+      </div>
+    </div>
+
+    <div id="quizArea"></div>
+    <div id="resultArea" class="hidden text-center py-10"></div>
+  </div>
+
+  <div class="mt-10 text-center text-xs" style="color:var(--muted)">
+    © Materi Pembelajaran Bahasa Arab • Audio via Web Speech API
+  </div>
+</div>
+</div>
+
+<script>
+/* ========== DATA PERCAKAPAN ========== */
+const dialogs = [
+  [
+    {speaker:'خَالِد', speakerId:'Khalid', ar:'تَهَارُك سَعِيْدا', idn:'Taharuka sa\'ida • Selamat pagi / Semoga bahagia', color:'#c2410c'},
+    {speaker:'مَحْمُوْد', speakerId:'Mahmud', ar:'سَعِيْدٌ مُبَارَكٌ!', idn:'Sa\'idun mubarakun • Bahagia yang diberkahi (balasan)', color:'#166534'},
+    {speaker:'خَالِد', speakerId:'Khalid', ar:'كَيْفَ حَالُك، يَا أَخِي؟', idn:'Kaifa haluka, ya akhi? • Bagaimana kabarmu wahai saudaraku (lk)?', color:'#c2410c'},
+    {speaker:'مَحْمُوْد', speakerId:'Mahmud', ar:'أَنَا بِخَيْرٍ وَالْحَمْدُ لِلَّه.', idn:'Ana bikhair walhamdulillah • Aku baik, segala puji bagi Allah', color:'#166534'},
+    {speaker:'خَالِد', speakerId:'Khalid', ar:'إِلَى أَيْنَ تَذْهَب؟', idn:'Ila aina tadzhab? • Ke mana engkau pergi?', color:'#c2410c'},
+    {speaker:'مَحْمُوْد', speakerId:'Mahmud', ar:'أَذْهَبُ إِلَى الْمَكْتَبَة.', idn:'Adzhabu ilal maktabah • Aku pergi ke perpustakaan', color:'#166534'},
+    {speaker:'خَالِد', speakerId:'Khalid', ar:'إِلَى اللِّقَاء!', idn:'Ilal liqa\'! • Sampai jumpa! (Salam perpisahan)', color:'#c2410c', tipe:'perpisahan'},
+    {speaker:'مَحْمُوْد', speakerId:'Mahmud', ar:'مَعَ السَّلَامَة!', idn:'Ma\'as salamah! • Selamat tinggal / Semoga selamat (Salam perpisahan)', color:'#166534', tipe:'perpisahan'}
+  ],
+  [
+    {speaker:'خَيْرِيَّة', speakerId:'Khoiriyah', ar:'صَبَاحُ الْخَيْر!', idn:'Shabahul khair! • Selamat pagi!', color:'#15803d'},
+    {speaker:'خَدِيْجَة', speakerId:'Khadijah', ar:'صَبَاحُ النُّوْر!', idn:'Shabahun nur! • Pagi penuh cahaya (balasan selamat pagi)', color:'#be185d'},
+    {speaker:'خَيْرِيَّة', speakerId:'Khoiriyah', ar:'كَيْفَ حَالُكِ، يَا أُخْتِي؟', idn:'Kaifa haluki, ya ukhti? • Bagaimana kabarmu wahai saudaraku (pr)?', color:'#15803d'},
+    {speaker:'خَدِيْجَة', speakerId:'Khadijah', ar:'أَنَا بِخَيْرٍ وَالْحَمْدُ لِلَّه.', idn:'Ana bikhair walhamdulillah • Aku baik, segala puji bagi Allah', color:'#be185d'},
+    {speaker:'خَيْرِيَّة', speakerId:'Khoiriyah', ar:'هَيَّا بِنَا إِلَى الْمَدْرَسَة.', idn:'Hayya bina ilal madrasah • Ayo kita pergi ke sekolah', color:'#15803d'},
+    {speaker:'خَدِيْجَة', speakerId:'Khadijah', ar:'هَيَّا بِنَا، شُكْرًا!', idn:'Hayya bina, syukran! • Ayo, terima kasih!', color:'#be185d'},
+    {speaker:'خَيْرِيَّة', speakerId:'Khoiriyah', ar:'لَا شُكْرَ عَلَى وَاجِب!', idn:'La syukra \'ala wajib! • Tidak perlu berterima kasih atas kewajiban', color:'#15803d'},
+    {speaker:'خَدِيْجَة', speakerId:'Khadijah', ar:'مَعَ السَّلَامَة، يَا أُخْتِي!', idn:'Ma\'as salamah, ya ukhti! • Selamat tinggal wahai saudaraku!', color:'#be185d', tipe:'perpisahan'}
+  ]
+];
+
+/* ========== RENDER PERCAKAPAN ========== */
+function renderDialog(arr, containerId, idx){
+  const c = document.getElementById(containerId);
+  c.innerHTML = arr.map((d,i)=>`
+    <div class="dialog-row rounded-2xl p-5 border" style="border-color:${d.color}22;background:${d.color}08">
+      <div class="flex flex-col md:flex-row md:items-start gap-4">
+        <div class="flex-1 order-2 md:order-1">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="px-3 py-1 rounded-full text-white text-xs font-bold" style="background:${d.color}">${d.speakerId}</span>
+            <span class="arabic text-lg font-bold" style="color:${d.color}">${d.speaker}</span>
+            ${d.tipe==='perpisahan'?'<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 text-[10px] font-bold">SALAM PERPISAHAN</span>':''}
+          </div>
+          <div class="arabic-lg mb-2 cursor-pointer hover:bg-orange-50 rounded-xl p-3 inline-block w-full" onclick="speak('${d.ar.replace(/'/g,"\\'")}')" style="color:#1f2937">
+            ${d.ar}
+          </div>
+          <div class="text-base font-medium" style="color:var(--text)">${d.idn}</div>
+        </div>
+        <button class="speak-btn w-14 h-14 md:w-16 md:h-16 rounded-2xl flex-shrink-0 flex items-center justify-center text-2xl font-bold order-1 md:order-2 self-start" style="background:${d.color}15;color:${d.color};border:2px solid ${d.color}55" onclick="speak('${d.ar.replace(/'/g,"\\'")}',this)" title="Klik untuk dengarkan">🔊</button>
+      </div>
+    </div>
+  `).join('');
+}
+renderDialog(dialogs[0],'dialog1',0);
+renderDialog(dialogs[1],'dialog2',1);
+
+/* ========== RINGKASAN ========== */
+const perpisahan = [
+  {ar:'مَعَ السَّلَامَة!', latin:'Ma\'as salamah!', idn:'Selamat tinggal / Semoga keselamatan menyertaimu', waktu:'Saat berpisah / pulang / selesai bertemu', jawab:'Wa antum/anti ma\'as salamah • وَأَنْتُمْ مَعَ السَّلَامَة'},
+  {ar:'إِلَى اللِّقَاء!', latin:'Ilal liqa\'!', idn:'Sampai jumpa!', waktu:'Saat berpisah dengan harapan bertemu lagi', jawab:'Ilal liqa\' ma\'a s-salamah • إِلَى اللِّقَاء مَعَ السَّلَامَة'},
+  {ar:'أَلْوَدَاعُ!', latin:'Al-wada\'u!', idn:'Selamat berpisah / Perpisahan', waktu:'Perpisahan yang cukup lama / pindah', jawab:'Wa alaykal wada\' • وَعَلَيْكَ الْوَدَاعُ'},
+  {ar:'فِي أَمَانِ اللَّهِ', latin:'Fi amanillah', idn:'Dalam perlindungan Allah', waktu:'Melepas seseorang pergi / bepergian', jawab:'Wa antum fi amanillah • وَأَنْتُمْ فِي أَمَانِ اللَّهِ'}
+];
+document.getElementById('summary').innerHTML = perpisahan.map(p=>`
+  <div class="rounded-2xl p-5 bg-white border-2 shadow-sm hover:shadow-md transition" style="border-color:#fdba74">
+    <div class="arabic-lg mb-1 cursor-pointer hover:bg-orange-50 rounded-xl p-2" onclick="speak('${p.ar}')">${p.ar}</div>
+    <div class="font-bold text-orange-700 mb-1">${p.latin}</div>
+    <div class="text-sm mb-2"><strong>Artinya:</strong> ${p.idn}</div>
+    <div class="text-sm mb-2"><strong>Kapan:</strong> ${p.waktu}</div>
+    <div class="text-sm"><strong>Jawaban:</strong> ${p.jawab}</div>
+  </div>
+`).join('');
+
+/* ========== SPEECH ========== */
+let voices = [];
+function loadVoices(){
+  voices = speechSynthesis.getVoices().filter(v=>/ar|arab/i.test(v.lang+v.name));
+}
+loadVoices();
+speechSynthesis.onvoiceschanged = loadVoices;
+
+function speak(text,btn){
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'ar-SA';
+  u.rate = 0.85;
+  if(voices.length) u.voice = voices[0];
+  if(btn){
+    btn.classList.add('playing');
+    u.onend = ()=>btn.classList.remove('playing');
+    u.onerror = ()=>btn.classList.remove('playing');
+  }
+  speechSynthesis.speak(u);
+}
+
+/* ========== BANK SOAL (50 SOAL) ========== */
+const bankSoal = [
+  // Tipe: arti (1-15)
+  {q:'Apa arti dari "مَعَ السَّلَامَة!"?', o:['Selamat pagi','Selamat tinggal / Semoga selamat','Selamat siang','Terima kasih'], a:1, cat:'Arti'},
+  {q:'Apa arti dari "إِلَى اللِّقَاء!"?', o:['Ayo pergi','Sampai jumpa','Terima kasih','Maaf'], a:1, cat:'Arti'},
+  {q:'Apa arti dari "أَلْوَدَاعُ!"?', o:['Selamat datang','Selamat berpisah','Selamat pagi','Ayo bermain'], a:1, cat:'Arti'},
+  {q:'Apa arti dari "فِي أَمَانِ اللَّهِ"?', o:['Dalam perlindungan Allah','Semoga cepat sembuh','Selamat makan','Terima kasih banyak'], a:0, cat:'Arti'},
+  {q:'"Ma\'as salamah" merupakan ungkapan untuk...', o:['Bertemu','Berterima kasih','Berpisah','Bertanya kabar'], a:2, cat:'Arti'},
+  {q:'Ungkapan "Ilal liqa\'" artinya...', o:['Sampai jumpa','Terima kasih','Sama-sama','Bagaimana kabar'], a:0, cat:'Arti'},
+  {q:'"Al-wada\'" adalah salam untuk...', o:['Datang','Pergi / berpisah','Makan','Tidur'], a:1, cat:'Arti'},
+  {q:'Arti "Wa antum ma\'as salamah" adalah...', o:['Dan kamu juga selamat','Terima kasih kembali','Sama-sama','Bagus sekali'], a:0, cat:'Arti'},
+  {q:'"Fi amanillah" diucapkan ketika...', o:['Bertemu kawan','Melepas orang pergi','Makan bersama','Belajar'], a:1, cat:'Arti'},
+  {q:'Yang BUKAN arti salam perpisahan adalah...', o:['Ma\'as salamah','Shabahul khair','Ilal liqa\'','Al-wada\''], a:1, cat:'Arti'},
+  {q:'"Salam perpisahan" dalam bahasa Arab disebut...', o:['Tahiyyatut tulaq','Tahiyyatul wada\'','Shabahul khair','Kayfa haluka'], a:1, cat:'Arti'},
+  {q:'Apa arti "Wa antum fi amanillah"?', o:['Dan kamu juga dalam lindungan Allah','Terima kasih kembali','Sampai jumpa lagi','Maaf mengganggu'], a:0, cat:'Arti'},
+  {q:'"Selamat tinggal, wahai saudaraku" dalam Arab adalah...', o:['Ma\'as salamah ya akhi','Shabahul khair','Syukran katsiran','Kayfa haluka'], a:0, cat:'Arti'},
+  {q:'Yang artinya "Sampai jumpa lagi" adalah...', o:['Ma\'as salamah','Ilal liqa\'','Ahlan wa sahlan','Syukran'], a:1, cat:'Arti'},
+  {q:'"Semoga keselamatan menyertaimu" adalah arti dari...', o:['Ahlan','Ma\'as salamah','Marhaba','Shabahul khair'], a:1, cat:'Arti'},
+
+  // Tipe: kapan digunakan (16-30)
+  {q:'Kapan kita mengucapkan "مَعَ السَّلَامَة!"?', o:['Saat bertemu','Saat berpisah / pulang','Saat makan','Saat bangun'], a:1, cat:'Kapan'},
+  {q:'"إِلَى اللِّقَاء!" diucapkan ketika...', o:['Akan bertemu lagi nanti','Baru bangun tidur','Sedang makan','Baru datang'], a:0, cat:'Kapan'},
+  {q:'Salam "فِي أَمَانِ اللَّهِ" tepat diucapkan saat...', o:['Menyambut tamu','Melepas orang bepergian','Bertemu kawan','Selesai makan'], a:1, cat:'Kapan'},
+  {q:'Saat selesai mengunjungi rumah kawan, kita ucapkan...', o:['Ahlan wa sahlan','Ma\'as salamah','Marhaba','Shabahul khair'], a:1, cat:'Kapan'},
+  {q:'Ketika ayah akan berangkat kerja, anak mengucapkan...', o:['Fi amanillah / Ma\'as salamah','Ahlan','Kayfa halukum','Syukran'], a:0, cat:'Kapan'},
+  {q:'Saat bel sekolah pulang berbunyi, guru mengucapkan salam...', o:['Shabahul khair','Ma\'as salamah','Ahlan','Tahaiyya'], a:1, cat:'Kapan'},
+  {q:'Kapan TIDAK tepat mengucapkan salam perpisahan?', o:['Pulang sekolah','Berpisah setelah main','Datang ke rumah kawan','Ayah pergi haji'], a:2, cat:'Kapan'},
+  {q:'Saat kawan akan pindah rumah, salam yang paling pas adalah...', o:['Al-wada\'!','Shabahul khair!','Ahlan!','Syukran!'], a:0, cat:'Kapan'},
+  {q:'"Ilal liqa\'" cocok diucapkan jika...', o:['Kita yakin akan bertemu lagi','Tidak akan pernah bertemu','Baru bertemu','Sedang makan'], a:0, cat:'Kapan'},
+  {q:'Salam perpisahan diucapkan pada urutan...', o:['Awal pertemuan','Tengah percakapan','Akhir percakapan','Saat makan'], a:2, cat:'Kapan'},
+  {q:'Saat berpisah sebentar dan akan bertemu sore lagi, tepatnya...', o:['Ilal liqa\'!','Al-wada\'!','Ahlan!','Marhaba!'], a:0, cat:'Kapan'},
+  {q:'Saat nenek pulang ke kampung halaman, kita ucapkan...', o:['Fi amanillah ya tati','Shabahul nur','Ahlan','Kayfa haluki'], a:0, cat:'Kapan'},
+  {q:'Yang BUKAN waktu salam perpisahan...', o:['Selesai rapat','Pulang dari pasar','Datang ke pesta','Berangkat umroh'], a:2, cat:'Kapan'},
+  {q:'Saat keluar dari kelas setelah pelajaran usai, murid memberi salam...', o:['Ma\'as salamah ya ustadzah','Ahlan ya ustadzah','Shabahul khair','Syukran'], a:0, cat:'Kapan'},
+  {q:'Salam perpisahan memiliki tujuan...', o:['Menyambut','Mendoakan keselamatan saat berpisah','Bertanya kabar','Berterima kasih'], a:1, cat:'Kapan'},
+
+  // Tipe: jawaban / balasan (31-45)
+  {q:'Jika seseorang mengucapkan "Ma\'as salamah!", jawabannya adalah...', o:['Wa antum ma\'as salamah','Syukran','Ahlan','Kayfa haluka'], a:0, cat:'Jawaban'},
+  {q:'Balasan yang tepat untuk "إِلَى اللِّقَاء!" adalah...', o:['Ilal liqa\' ma\'a s-salamah','Shabahul nur','Syukran','Marhaba'], a:0, cat:'Jawaban'},
+  {q:'"فِي أَمَانِ اللَّهِ" dijawab dengan...', o:['Wa antum fi amanillah','Ahlan','Syukran','Shabahul khair'], a:0, cat:'Jawaban'},
+  {q:'Balasan dari "أَلْوَدَاعُ!" adalah...', o:['Wa \'alaykal wada\'','Syukran','Ahlan','Kayfa haluka'], a:0, cat:'Jawaban'},
+  {q:'Diberi salam "Ma\'as salamah ya akhi" → jawab...', o:['Wa anta ma\'as salamah ya akhi','Syukran katsiran','Ahlan','Marhaba'], a:0, cat:'Jawaban'},
+  {q:'Diberi "Fi amanillah ya binti" → jawab...', o:['Wa anti fi amanillah ya ummi','Syukran','Ahlan','Shabahul khair'], a:0, cat:'Jawaban'},
+  {q:'Yang SALAH sebagai balasan salam perpisahan adalah...', o:['Wa antum ma\'as salamah','Shabahul nur','Wa antum fi amanillah','Wa \'alaykal wada\''], a:1, cat:'Jawaban'},
+  {q:'Guru: "Ma\'as salamah" → Murid: ...', o:['Wa antum ma\'as salamah ya ustadz','Ahlan ya ustadz','Syukran','Shabahul khair'], a:0, cat:'Jawaban'},
+  {q:'Ibu: "Fi amanillah nak" → Anak: ...', o:['Wa anti fi amanillah ya ummi','Syukran ya ummi','Ahlan ya ummi','Baik ummi'], a:0, cat:'Jawaban'},
+  {q:'Teman: "Ilal liqa\'!" → Kita: ...', o:['Ilal liqa\' insya Allah','Ahlan','Syukran','Marhaba'], a:0, cat:'Jawaban'},
+  {q:'Balasan "Wa antum ma\'as salamah" artinya...', o:['Dan kamu juga selamat','Terima kasih','Sama-sama','Sampai jumpa'], a:0, cat:'Jawaban'},
+  {q:'Salam perpisahan yang dijawab dengan dirinya sendiri ditambah doa adalah...', o:['Ma\'as salamah','Shabahul khair','Ahlan','Kayfa haluka'], a:0, cat:'Jawaban'},
+  {q:'"Wa \'alaykal wada\'" adalah balasan dari...', o:['Al-wada\'','Ma\'as salamah','Ilal liqa\'','Fi amanillah'], a:0, cat:'Jawaban'},
+  {q:'Jika diberi salam perpisahan oleh orang lebih tua, jawaban sebaiknya...', o:['Lebih sopan dengan menambah panggilan hormat','Diam saja','Menjawab asal','Tidak dijawab'], a:0, cat:'Jawaban'},
+  {q:'Hukum menjawab salam perpisahan adalah...', o:['Wajib dijawab','Boleh jawab boleh tidak','Dilarang menjawab','Sunah saja'], a:0, cat:'Jawaban'},
+
+  // Tipe: identifikasi & campuran (46-50)
+  {q:'Manakah di bawah ini yang TERMASUK salam perpisahan?', o:['صَبَاحُ الْخَيْر','مَعَ السَّلَامَة','أَهْلًا وَسَهْلًا','كَيْفَ حَالُكَ'], a:1, cat:'Identifikasi'},
+  {q:'Yang BUKAN salam perpisahan adalah...', o:['إِلَى اللِّقَاء','فِي أَمَانِ اللَّهِ','صَبَاحُ النُّوْر','أَلْوَدَاعُ'], a:2, cat:'Identifikasi'},
+  {q:'Urutan yang benar dalam percakapan adalah...', o:['Salam datang → tanya kabar → percakapan → salam perpisahan','Salam perpisahan → tanya kabar','Tanya kabar → salam datang','Percakapan → salam datang'], a:0, cat:'Identifikasi'},
+  {q:'Di akhir Hiwar 1 Khalid mengucapkan "إِلَى اللِّقَاء!" dan Mahmud menjawab...', o:['مَعَ السَّلَامَة!','صَبَاحُ النُّوْر!','شُكْرًا!','أَهْلًا!'], a:0, cat:'Identifikasi'},
+  {q:'Di Hiwar 2 Khadijah mengucapkan salam perpisahan berupa...', o:['مَعَ السَّلَامَة، يَا أُخْتِي!','صَبَاحُ الْخَيْر!','هَيَّا بِنَا!','شُكْرًا!'], a:0, cat:'Identifikasi'}
+];
+
+/* ========== KUIS ========== */
+let currentQuiz = [], idx = 0, skor = 0;
+const qa = document.getElementById('quizArea');
+const ra = document.getElementById('resultArea');
+const pb = document.getElementById('progressBar');
+const pt = document.getElementById('progressText');
+const ct = document.getElementById('correctText');
+const sb = document.getElementById('scoreBox');
+
+function acak(arr){
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function buatQuiz(){
+  speechSynthesis.cancel();
+  currentQuiz = acak(bankSoal).slice(0,10);
+  idx = 0; skor = 0;
+  ra.classList.add('hidden'); qa.classList.remove('hidden');
+  sb.classList.add('hidden');
+  renderSoal();
+}
+function renderSoal(){
+  const s = currentQuiz[idx];
+  pb.style.width = ((idx+1)/10*100)+'%';
+  pt.textContent = `Soal ${idx+1} / 10`;
+  ct.textContent = `Benar: ${skor}`;
+  const oAcak = acak(s.o.map((t,i)=>({t,i})));
+  qa.innerHTML = `
+    <div class="mb-5">
+      <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">Kategori: ${s.cat}</span>
+      <h3 class="text-xl font-bold mt-3 leading-relaxed">${s.q}</h3>
+    </div>
+    <div class="grid gap-3">
+      ${oAcak.map((o,oi)=>`
+        <button class="opt-btn text-left px-5 py-4 rounded-xl font-medium text-base bg-white" data-idx="${o.i}" onclick="cekJawab(${o.i},${oi},this)">
+          <span class="inline-block w-8 h-8 rounded-full bg-orange-100 text-orange-700 font-bold text-center leading-8 mr-3">${String.fromCharCode(65+oi)}</span>${o.t}
+        </button>
+      `).join('')}
+    </div>
+    <div id="explain" class="mt-5 hidden p-4 rounded-xl"></div>
+    <button id="nextBtn" class="hidden mt-5 w-full py-3.5 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition" onclick="nextSoal()">${idx===9?'🏁 Lihat Hasil':'➡ Soal Selanjutnya'}</button>
+  `;
+}
+function cekJawab(pil,oi,btn){
+  const s = currentQuiz[idx];
+  const btns = qa.querySelectorAll('.opt-btn');
+  btns.forEach(b=>b.disabled=true);
+  const benar = pil===s.a;
+  if(benar){skor++;btn.classList.add('correct');}
+  else {btn.classList.add('wrong');btns.forEach(b=>{if(+b.dataset.idx===s.a)b.classList.add('correct');});}
+  ct.textContent = `Benar: ${skor}`;
+  const exp = document.getElementById('explain');
+  exp.classList.remove('hidden');
+  exp.style.background = benar?'#dcfce7':'#fee2e2';
+  exp.innerHTML = `<strong>${benar?'✅ BENAR':'❌ SALAH'}</strong><br>Jawaban tepat: <strong>${s.o[s.a]}</strong>`;
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function nextSoal(){
+  idx++;
+  if(idx>=10){tampilHasil();}else{renderSoal();}
+}
+function tampilHasil(){
+  qa.classList.add('hidden'); ra.classList.remove('hidden');
+  pb.style.width='100%'; pt.textContent='Selesai!'; ct.textContent=`Benar: ${skor}`;
+  sb.classList.remove('hidden');
+  sb.textContent = `Nilai: ${skor*10}`;
+  const pred = skor>=8?'Sangat Baik! 🌟':skor>=6?'Cukup Baik 👍':'Belajar lagi ya 💪';
+  const warna = skor>=8?'#166534':skor>=6?'#c2410c':'#dc2626';
+  ra.innerHTML = `
+    <div class="w-40 h-40 mx-auto rounded-full flex items-center justify-center text-6xl font-bold text-white mb-5" style="background:${warna}">${skor*10}</div>
+    <h3 class="text-3xl font-bold mb-2" style="color:${warna}">${pred}</h3>
+    <p class="text-lg mb-6" style="color:var(--muted)">Kamu menjawab <strong style="color:${warna}">${skor} benar</strong> dari 10 soal acak</p>
+    <button class="px-8 py-3.5 rounded-xl bg-indigo-600 text-white font-bold hover:bg-indigo-700 transition" onclick="buatQuiz()">🔄 Coba 10 Soal Lainnya</button>
+  `;
+}
+document.getElementById('newQuiz').onclick = buatQuiz;
+buatQuiz();
+</script>
+</div>
+</html>
